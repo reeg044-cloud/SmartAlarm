@@ -63,7 +63,7 @@ class MainActivity : Activity() {
         val header = TextView(this).apply {
             whiteTextColor = "Smart Alarm"
             textSize = 28f
-            setTextColor(text)
+            setTextColor(whiteTextColor)
             gravity = Gravity.CENTER_VERTICAL
         }
         val subtitle = TextView(this).apply {
@@ -113,7 +113,7 @@ class MainActivity : Activity() {
             val time = TextView(this).apply {
                 whiteTextColor = String.format(Locale.getDefault(), "%02d:%02d", item.hour, item.minute)
                 textSize = 30f
-                setTextColor(text)
+                setTextColor(whiteTextColor)
                 layoutParams = LinearLayout.LayoutParams(0, -2, 1f)
             }
             val toggle = Switch(this).apply {
