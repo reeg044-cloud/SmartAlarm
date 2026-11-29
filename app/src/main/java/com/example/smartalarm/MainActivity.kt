@@ -21,7 +21,7 @@ class MainActivity : Activity() {
     private val bg = Color.rgb(15, 18, 28)
     private val panel = Color.rgb(29, 34, 48)
     private val accent = Color.rgb(117, 143, 255)
-    private val text = Color.WHITE
+    private val whiteTextColor = Color.WHITE
     private val muted = Color.rgb(174, 183, 202)
     private lateinit var list: LinearLayout
 
@@ -61,19 +61,19 @@ class MainActivity : Activity() {
             setPadding(dp(20), dp(24), dp(20), dp(16))
         }
         val header = TextView(this).apply {
-            text = "Smart Alarm"
+            whiteTextColor = "Smart Alarm"
             textSize = 28f
             setTextColor(text)
             gravity = Gravity.CENTER_VERTICAL
         }
         val subtitle = TextView(this).apply {
-            text = "آلارم‌های شخصی با زمان پخش قابل تنظیم"
+            whiteTextColor = "آلارم‌های شخصی با زمان پخش قابل تنظیم"
             textSize = 14f
             setTextColor(muted)
             setPadding(0, dp(6), 0, dp(18))
         }
         val add = Button(this).apply {
-            text = "＋  افزودن آلارم"
+            whiteTextColor = "＋  افزودن آلارم"
             setTextColor(Color.WHITE)
             setBackgroundTintList(android.content.res.ColorStateList.valueOf(accent))
             setOnClickListener { showEditor(null) }
@@ -92,7 +92,7 @@ class MainActivity : Activity() {
         val items = AlarmStore.getAll(this).sortedWith(compareBy<AlarmItem> { it.hour }.thenBy { it.minute })
         if (items.isEmpty()) {
             val empty = TextView(this).apply {
-                text = "هنوز آلارمی نساخته‌اید.\nبرای شروع، «افزودن آلارم» را بزنید."
+                whiteTextColor = "هنوز آلارمی نساخته‌اید.\nبرای شروع، «افزودن آلارم» را بزنید."
                 setTextColor(muted)
                 textSize = 16f
                 gravity = Gravity.CENTER
@@ -111,7 +111,7 @@ class MainActivity : Activity() {
                 gravity = Gravity.CENTER_VERTICAL
             }
             val time = TextView(this).apply {
-                text = String.format(Locale.getDefault(), "%02d:%02d", item.hour, item.minute)
+                whiteTextColor = String.format(Locale.getDefault(), "%02d:%02d", item.hour, item.minute)
                 textSize = 30f
                 setTextColor(text)
                 layoutParams = LinearLayout.LayoutParams(0, -2, 1f)
@@ -125,18 +125,18 @@ class MainActivity : Activity() {
             top.addView(time)
             top.addView(toggle)
             val detail = TextView(this).apply {
-                text = "${item.title}  •  ${daysSummary(item.days)}\nمدت پخش: ${item.durationSeconds} ثانیه  •  ${item.soundLabel}"
+                whiteTextColor = "${item.title}  •  ${daysSummary(item.days)}\nمدت پخش: ${item.durationSeconds} ثانیه  •  ${item.soundLabel}"
                 textSize = 12f
                 setTextColor(muted)
                 setPadding(0, dp(5), 0, dp(8))
             }
             val actions = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
             val edit = Button(this).apply {
-                text = "ویرایش"
+                whiteTextColor = "ویرایش"
                 setOnClickListener { showEditor(item) }
             }
             val delete = Button(this).apply {
-                text = "حذف"
+                whiteTextColor = "حذف"
                 setOnClickListener {
                     AlertDialog.Builder(this@MainActivity)
                         .setMessage("این آلارم حذف شود؟")
